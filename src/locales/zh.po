@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-21T07:48:36.665Z\n"
-"PO-Revision-Date: 2026-12-01T20:45:30.011Z\n"
+"PO-Revision-Date: 2026-12-01T21:22:23.970Z\n"
 "Last-Translator: \n"
 "Language: zh\n"
 "Language-Team: \n"
@@ -10230,54 +10230,54 @@ msgstr ""
 #. placeholder {0}: counts.all
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "All ({0})"
-msgstr ""
+msgstr "全部（{0}）"
 
 #. placeholder {0}: counts.open
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "In progress ({0})"
-msgstr ""
+msgstr "进行中（{0}）"
 
 #. placeholder {0}: counts.executed
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Executed ({0})"
-msgstr ""
+msgstr "已执行（{0}）"
 
 #. placeholder {0}: counts.closed
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Closed ({0})"
-msgstr ""
+msgstr "已关闭（{0}）"
 
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Filter proposals by status"
-msgstr ""
+msgstr "按状态筛选提案"
 
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "No proposals have this status."
-msgstr ""
+msgstr "没有处于此状态的提案。"
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "The multisig was approved and executed on-chain."
-msgstr ""
+msgstr "多重签名已获批准并在链上执行。"
 
 #. placeholder {0}: steps.length
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "All {0} multisigs were approved and executed on-chain."
-msgstr ""
+msgstr "全部 {0} 个多重签名均已获批准并在链上执行。"
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "An earlier attempt was replaced."
-msgstr ""
+msgstr "较早的尝试已被替换。"
 
 #. placeholder {0}: retries
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "{0} earlier attempts were replaced."
-msgstr ""
+msgstr "{0} 次较早的尝试已被替换。"
 
 #. placeholder {0}: executed
 #. placeholder {1}: steps.length
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "{0} of {1} multisigs executed."
-msgstr ""
+msgstr "{1} 个多重签名中的 {0} 个已执行。"
 
 #~ msgid ""
 #~ "{0} of {1} multisigs executed. The next step has not been proposed\n"
@@ -10286,57 +10286,57 @@ msgstr ""
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "View the multisig"
-msgstr ""
+msgstr "查看多重签名"
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was executed on-chain."
-msgstr ""
+msgstr "此提案已在链上执行。"
 
 #. placeholder {0}: executedSteps.length
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "All {0} multisigs ran."
-msgstr ""
+msgstr "全部 {0} 个多重签名均已运行。"
 
 #~ msgid "Executed {0}<0/>. <1/>"
 #~ msgstr ""
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was rejected and will not be enacted."
-msgstr ""
+msgstr "此提案已被拒绝，不会实施。"
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was withdrawn by its authors and will not be enacted."
-msgstr ""
+msgstr "此提案已被其作者撤回，不会实施。"
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was superseded and will not be enacted."
-msgstr ""
+msgstr "此提案已被其他提案取代，不会实施。"
 
 #. placeholder {0}: vp
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "Read {0}"
-msgstr ""
+msgstr "阅读 {0}"
 
 #: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
 msgid "Did not sign"
-msgstr ""
+msgstr "未签名"
 
 #. placeholder {0}: step.step
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Step {0} executed"
-msgstr ""
+msgstr "第 {0} 步已执行"
 
 #~ msgid "Executed {0}<0/>"
 #~ msgstr ""
 
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Replaces <0/>"
-msgstr ""
+msgstr "替换 <0/>"
 
 #. placeholder {0}: approvals.requested
 #: src/lib/components/vp/VpMsigStepResults.svelte
 msgid "of {0} requested signers approved · <0>See who signed</0>"
-msgstr ""
+msgstr "人已批准，共请求 {0} 位签署者 · <0>查看签署者</0>"
 
 #. placeholder {0}: executed
 #. placeholder {1}: steps.length
@@ -10345,13 +10345,15 @@ msgid ""
 "{0} of {1} multisigs executed. The next step has not been proposed on-chain\n"
 "yet."
 msgstr ""
+"{1} 个多重签名中的 {0} 个已执行。下一步尚未在链上提出\n"
+"。"
 
 #. placeholder {0}: formatChainDate(executedAt)
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "Executed {0} <0/>. <1/>"
-msgstr ""
+msgstr "已于 {0} 执行 <0/>。<1/>"
 
 #. placeholder {0}: formatChainDate(approvals.executedAt)
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Executed {0} <0/>"
-msgstr ""
+msgstr "已于 {0} 执行 <0/>"

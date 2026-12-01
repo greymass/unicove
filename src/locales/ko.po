@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-21T07:48:36.663Z\n"
-"PO-Revision-Date: 2026-12-01T20:45:28.858Z\n"
+"PO-Revision-Date: 2026-12-01T21:22:23.928Z\n"
 "Last-Translator: \n"
 "Language: ko\n"
 "Language-Team: \n"
@@ -10269,54 +10269,54 @@ msgstr ""
 #. placeholder {0}: counts.all
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "All ({0})"
-msgstr ""
+msgstr "전체 ({0})"
 
 #. placeholder {0}: counts.open
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "In progress ({0})"
-msgstr ""
+msgstr "진행 중 ({0})"
 
 #. placeholder {0}: counts.executed
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Executed ({0})"
-msgstr ""
+msgstr "실행됨 ({0})"
 
 #. placeholder {0}: counts.closed
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Closed ({0})"
-msgstr ""
+msgstr "종료됨 ({0})"
 
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "Filter proposals by status"
-msgstr ""
+msgstr "상태별 제안 필터링"
 
 #: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
 msgid "No proposals have this status."
-msgstr ""
+msgstr "이 상태의 제안이 없습니다."
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "The multisig was approved and executed on-chain."
-msgstr ""
+msgstr "멀티시그가 승인되어 온체인에서 실행되었습니다."
 
 #. placeholder {0}: steps.length
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "All {0} multisigs were approved and executed on-chain."
-msgstr ""
+msgstr "{0}개의 모든 멀티시그가 승인되어 온체인에서 실행되었습니다."
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "An earlier attempt was replaced."
-msgstr ""
+msgstr "이전 시도가 대체되었습니다."
 
 #. placeholder {0}: retries
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "{0} earlier attempts were replaced."
-msgstr ""
+msgstr "이전 시도 {0}개가 대체되었습니다."
 
 #. placeholder {0}: executed
 #. placeholder {1}: steps.length
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "{0} of {1} multisigs executed."
-msgstr ""
+msgstr "{1}개의 멀티시그 중 {0}개가 실행되었습니다."
 
 #~ msgid ""
 #~ "{0} of {1} multisigs executed. The next step has not been proposed\n"
@@ -10325,57 +10325,57 @@ msgstr ""
 
 #: src/lib/components/vp/VpMultisigsCard.svelte
 msgid "View the multisig"
-msgstr ""
+msgstr "멀티시그 보기"
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was executed on-chain."
-msgstr ""
+msgstr "이 제안은 온체인에서 실행되었습니다."
 
 #. placeholder {0}: executedSteps.length
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "All {0} multisigs ran."
-msgstr ""
+msgstr "모든 {0}개의 멀티시그가 실행되었습니다."
 
 #~ msgid "Executed {0}<0/>. <1/>"
 #~ msgstr ""
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was rejected and will not be enacted."
-msgstr ""
+msgstr "이 제안은 거부되었으며 시행되지 않습니다."
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was withdrawn by its authors and will not be enacted."
-msgstr ""
+msgstr "이 제안은 작성자에 의해 철회되었으며 시행되지 않습니다."
 
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "This proposal was superseded and will not be enacted."
-msgstr ""
+msgstr "이 제안은 다른 제안으로 대체되었으며 시행되지 않습니다."
 
 #. placeholder {0}: vp
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "Read {0}"
-msgstr ""
+msgstr "{0} 읽기"
 
 #: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
 msgid "Did not sign"
-msgstr ""
+msgstr "서명하지 않음"
 
 #. placeholder {0}: step.step
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Step {0} executed"
-msgstr ""
+msgstr "{0}단계 실행됨"
 
 #~ msgid "Executed {0}<0/>"
 #~ msgstr ""
 
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Replaces <0/>"
-msgstr ""
+msgstr "<0/> 대체"
 
 #. placeholder {0}: approvals.requested
 #: src/lib/components/vp/VpMsigStepResults.svelte
 msgid "of {0} requested signers approved · <0>See who signed</0>"
-msgstr ""
+msgstr "요청된 서명자 {0}명 중 승인함 · <0>서명한 사람 보기</0>"
 
 #. placeholder {0}: executed
 #. placeholder {1}: steps.length
@@ -10384,13 +10384,15 @@ msgid ""
 "{0} of {1} multisigs executed. The next step has not been proposed on-chain\n"
 "yet."
 msgstr ""
+"{1}개의 멀티시그 중 {0}개가 실행되었습니다. 다음 단계는 아직 온체인에서 제안되지\n"
+"않았습니다."
 
 #. placeholder {0}: formatChainDate(executedAt)
 #: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "Executed {0} <0/>. <1/>"
-msgstr ""
+msgstr "{0} 실행됨 <0/>. <1/>"
 
 #. placeholder {0}: formatChainDate(approvals.executedAt)
 #: src/lib/components/vp/VpMsigStep.svelte
 msgid "Executed {0} <0/>"
-msgstr ""
+msgstr "{0} 실행됨 <0/>"
