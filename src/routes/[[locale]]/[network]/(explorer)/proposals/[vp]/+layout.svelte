@@ -10,9 +10,11 @@
 	import VpDetailsCard from '$lib/components/vp/VpDetailsCard.svelte';
 	import VpRelatedAccounts from '$lib/components/vp/VpRelatedAccounts.svelte';
 	import VpProposalsCard from '$lib/components/vp/VpProposalsCard.svelte';
+	import VpResolutionBanner from '$lib/components/vp/VpResolutionBanner.svelte';
 	import DiscussionCard from '$lib/components/discussion/DiscussionCard.svelte';
 	import { DiscussionSummary } from '$lib/discussion/summary.svelte';
 	import { proposalDescriptors } from '$lib/discussion/targets';
+	import { vpStatusGroup } from '$lib/vp/filter';
 
 	const { children, data } = $props();
 	const context = getContext<UnicoveContext>('state');
@@ -65,6 +67,8 @@
 <Stack class="@container gap-6">
 	<PillGroup options={tabOptions} />
 
+	<VpResolutionBanner summary={data.summary} {basePath} />
+
 	<div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
 		<div class="min-w-0">
 			{@render children?.()}
@@ -83,7 +87,7 @@
 			{#if discussionEnabled && descriptors.length}
 				<DiscussionCard tuples={descriptors.map((d) => d.tuple)} href="{basePath}/discussion" />
 			{/if}
-			{#if !hasOnchain}
+			{#if !hasOnchain && vpStatusGroup(data.summary.status) === 'open'}
 				<Card>
 					<p class="text-muted text-sm">
 						Nothing on-chain yet. Voting opens when a topic is published or a multisig is proposed.

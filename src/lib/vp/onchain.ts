@@ -13,6 +13,14 @@ export interface VpMsigStep {
 	live: boolean;
 	planned: boolean;
 	supersededAttempts: number;
+	attempts: VpMsigAttempt[];
+}
+
+export interface VpMsigAttempt {
+	proposer: string;
+	proposal: string;
+	status: VpMsigStatus;
+	msigPath: string;
 }
 
 function msigKey(proposer: string | undefined, proposal: string | undefined): string {
@@ -36,6 +44,27 @@ export function vpMsigSteps(summary: VpSummary, lang?: string): VpMsigStep[] {
 		replaced.add(msigKey(msig.supersedes.proposer, msig.supersedes.proposal));
 	}
 
+	const byKey = new Map(summary.msigs.map((m) => [msigKey(m.proposer, m.proposal), m]));
+	const earlierAttempts = (msig: (typeof summary.msigs)[number]): VpMsigAttempt[] => {
+		const chain: VpMsigAttempt[] = [];
+		const seen = new Set<string>();
+		let ref = msig.supersedes;
+		while (ref) {
+			const key = msigKey(ref.proposer, ref.proposal);
+			if (seen.has(key)) break;
+			seen.add(key);
+			const prior = byKey.get(key);
+			chain.push({
+				proposer: ref.proposer,
+				proposal: ref.proposal,
+				status: prior?.status ?? 'cancelled',
+				msigPath: `/msig/${ref.proposer}/${ref.proposal}`
+			});
+			ref = prior?.supersedes;
+		}
+		return chain;
+	};
+
 	const steps: VpMsigStep[] = [];
 	summary.msigs.forEach((msig, index) => {
 		const key = msigKey(msig.proposer, msig.proposal);
@@ -56,7 +85,8 @@ export function vpMsigSteps(summary: VpSummary, lang?: string): VpMsigStep[] {
 			txPath: msig.status === 'executed' && msig.txid ? `/transaction/${msig.txid}` : null,
 			live: msig.status === 'active',
 			planned,
-			supersededAttempts: retryCount.get(key) ?? 0
+			supersededAttempts: retryCount.get(key) ?? 0,
+			attempts: earlierAttempts(msig)
 		});
 	});
 	return steps;
@@ -70,6 +100,10 @@ export interface VpMsigApprovals {
 	possible: number | null;
 	expiration: string | null;
 	actions: string[];
+	status: string | null;
+	executedAt: string | null;
+	executedBy: string | null;
+	executedTrxId: string | null;
 }
 
 export function parseMsigApprovals(json: unknown): VpMsigApprovals | null {
@@ -79,6 +113,10 @@ export function parseMsigApprovals(json: unknown): VpMsigApprovals | null {
 		requested_approvals?: unknown[];
 		authorities?: MsigAuthority[];
 		transaction?: { expiration?: string; actions?: { account: string; name: string }[] };
+		status?: string;
+		executed_at?: string;
+		executed_by?: string;
+		executed_trx_id?: string;
 	};
 	if (!Array.isArray(row.provided_approvals)) return null;
 	const approved = row.provided_approvals.length;
@@ -90,7 +128,11 @@ export function parseMsigApprovals(json: unknown): VpMsigApprovals | null {
 		threshold: binding?.threshold ?? null,
 		possible: binding?.possible ?? null,
 		expiration: row.transaction?.expiration ?? null,
-		actions: (row.transaction?.actions ?? []).map((a) => `${a.account}::${a.name}`)
+		actions: (row.transaction?.actions ?? []).map((a) => `${a.account}::${a.name}`),
+		status: row.status ?? null,
+		executedAt: row.executed_at ?? null,
+		executedBy: row.executed_by ?? null,
+		executedTrxId: row.executed_trx_id ?? null
 	};
 }
 

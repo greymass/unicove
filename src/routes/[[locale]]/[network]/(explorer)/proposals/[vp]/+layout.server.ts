@@ -34,7 +34,7 @@ export const load: LayoutServerLoad = async ({ fetch, locals, params, setHeaders
 		error(404, 'Not found');
 	}
 
-	setHeaders(getCacheHeaders(300));
+	setHeaders(getCacheHeaders(60));
 
 	const locale = params.locale ?? 'en';
 	const branch = vpBranchForRef(params.vp);

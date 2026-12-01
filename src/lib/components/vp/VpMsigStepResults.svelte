@@ -41,7 +41,19 @@
 					class="text-muted text-label-sm w-16 shrink-0 pt-1">Signers</span
 				>
 				<div class="min-w-0 flex-1">
-					{#if approvals}
+					{#if approvals && !step.live}
+						<p>
+							<span class="text-headline-sm">{approvals.approved}</span>
+							<span class="text-muted text-sm">
+								of {approvals.requested} requested signers approved ·
+								<a
+									class="hover:text-primary underline underline-offset-2"
+									href={context.urlPath(`/msig/${step.proposer}/${step.proposal}`)}
+									>See who signed</a
+								>
+							</span>
+						</p>
+					{:else if approvals}
 						<ApprovalProgress
 							approved={approvals.approved}
 							requested={approvals.requested}

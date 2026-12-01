@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import { Card, Chip } from '@wharfkit/svelte-components';
+	import { Check } from '@lucide/svelte';
+	import { formatDateTime } from '$lib/utils/intl';
 	import type { UnicoveContext } from '$lib/state/client.svelte';
 	import VpMsigStepResults from '$lib/components/vp/VpMsigStepResults.svelte';
 	import type { VpMsigStep } from '$lib/vp/onchain';
@@ -29,6 +31,15 @@
 	const approvals = $derived(poll?.approvals?.summary ?? null);
 	const approvalsLoaded = $derived(!hasPoll || (poll?.approvalsLoaded ?? false));
 	const unavailable = $derived(Boolean(poll?.approvalsLoaded && !poll.approvals));
+	const executed = $derived(step.status === 'executed');
+	const closed = $derived(step.status === 'cancelled' || step.status === 'expired');
+	const locale = $derived(context.settings.data.locale);
+	// Chain timestamps arrive without a zone marker but are UTC.
+	const formatChainDate = (value: string) =>
+		formatDateTime(new Date(/[Zz+]/.test(value) ? value : `${value}Z`), locale, {
+			dateStyle: 'medium',
+			timeStyle: 'short'
+		});
 
 	const statusLabels: Record<string, string> = {
 		planned: 'Planned',
@@ -55,10 +66,18 @@
 		class="absolute top-0 left-0 grid size-9 place-items-center rounded-full border-2 text-sm font-semibold"
 		class:border-primary={step.live}
 		class:text-primary={step.live}
-		class:border-outline={!step.live}
-		class:text-muted={!step.live}
+		class:border-success={executed}
+		class:bg-success={executed}
+		class:text-on-success={executed}
+		class:border-outline={!step.live && !executed}
+		class:text-muted={!step.live && !executed}
+		class:line-through={closed}
 	>
-		{step.step}
+		{#if executed}
+			<Check class="size-5" strokeWidth={3} aria-label="Step {step.step} executed" />
+		{:else}
+			{step.step}
+		{/if}
 	</span>
 
 	<Card class={step.live ? 'ring-primary ring-1' : undefined}>
@@ -84,6 +103,15 @@
 					</p>
 				{:else if !step.title}
 					<p class="text-muted mt-1 text-sm">This step has not been proposed on-chain yet.</p>
+				{/if}
+				{#if executed && approvals?.executedAt}
+					<p class="text-success mt-1 text-sm">
+						Executed {formatChainDate(approvals.executedAt)}
+						{#if approvals.executedBy}by <a
+								class="hover:underline"
+								href={context.urlPath(`/account/${approvals.executedBy}`)}>{approvals.executedBy}</a
+							>{/if}
+					</p>
 				{/if}
 			</div>
 			<Chip class="shrink-0 whitespace-nowrap {statusVariants[step.status] ?? ''}"
@@ -111,21 +139,37 @@
 			<p class="text-muted mt-3 text-sm">No live approval data on this network.</p>
 		{/if}
 
+		{#if step.attempts.length}
+			<p class="text-muted mt-3 text-sm">
+				Replaces
+				{#each step.attempts as attempt, i (attempt.msigPath)}
+					{#if i > 0},
+					{/if}<a
+						class="hover:text-primary font-mono underline underline-offset-2"
+						href={context.urlPath(attempt.msigPath)}>{attempt.proposer}/{attempt.proposal}</a
+					>
+					({attempt.status === 'expired' ? 'expired' : 'cancelled'})
+				{/each}
+			</p>
+		{/if}
+
 		<div class="mt-4 flex flex-wrap gap-2">
-			{#if step.msigPath}
-				<a
-					class="bg-primary text-on-primary rounded-lg px-4 py-2 text-sm font-semibold"
-					href={context.urlPath(step.msigPath)}
-				>
-					Open the multisig
-				</a>
-			{/if}
 			{#if step.txPath}
 				<a
-					class="border-outline text-primary rounded-lg border px-4 py-2 text-sm font-semibold"
+					class="bg-primary text-on-primary rounded-lg px-4 py-2 text-sm font-semibold"
 					href={context.urlPath(step.txPath)}
 				>
 					View the transaction
+				</a>
+			{/if}
+			{#if step.msigPath}
+				<a
+					class={step.txPath
+						? 'border-outline text-primary rounded-lg border px-4 py-2 text-sm font-semibold'
+						: 'bg-primary text-on-primary rounded-lg px-4 py-2 text-sm font-semibold'}
+					href={context.urlPath(step.msigPath)}
+				>
+					Open the multisig
 				</a>
 			{/if}
 			{#if context.network.supports('discussion') && step.proposer && step.proposal}

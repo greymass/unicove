@@ -89,6 +89,11 @@ describe('vpMsigSteps', () => {
 		]);
 		expect(result).toHaveLength(1);
 		expect(result[0].supersededAttempts).toBe(2);
+		expect(result[0].attempts.map((a) => [a.proposal, a.status])).toEqual([
+			['bbbbbbbbbbbb', 'cancelled'],
+			['aaaaaaaaaaaa', 'expired']
+		]);
+		expect(result[0].attempts[1].msigPath).toBe('/msig/test.gm/aaaaaaaaaaaa');
 	});
 
 	test('builds a transaction path only for an executed step', () => {

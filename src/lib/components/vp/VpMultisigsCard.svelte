@@ -19,6 +19,9 @@
 	const live = $derived(steps.find((s) => s.live) ?? null);
 	const closed = $derived(steps.filter((s) => !s.live && !s.planned).length);
 	const planned = $derived(steps.filter((s) => s.planned).length);
+	const executed = $derived(steps.filter((s) => s.status === 'executed').length);
+	const allExecuted = $derived(steps.length > 0 && executed === steps.length);
+	const retries = $derived(steps.reduce((n, s) => n + s.attempts.length, 0));
 
 	let approved = $state<number | null>(null);
 	let requested = $state<number | null>(null);
@@ -54,6 +57,8 @@
 			<h2 class="text-label-sm text-muted">Multisigs</h2>
 			{#if live}
 				<span class="text-primary text-label-sm">Awaiting signatures</span>
+			{:else if allExecuted}
+				<span class="text-success text-label-sm">Executed</span>
 			{/if}
 		</div>
 
@@ -66,14 +71,44 @@
 			{/if}
 		{:else if live}
 			<p class="text-muted mt-3 text-sm">One multisig is open for signatures.</p>
+		{:else if allExecuted}
+			<p class="mt-3 text-sm">
+				{#if steps.length === 1}
+					The multisig was approved and executed on-chain.
+				{:else}
+					All {steps.length} multisigs were approved and executed on-chain.
+				{/if}
+			</p>
+			{#if retries}
+				<p class="text-muted mt-1 text-sm">
+					{#if retries === 1}
+						An earlier attempt was replaced.
+					{:else}
+						{retries} earlier attempts were replaced.
+					{/if}
+				</p>
+			{/if}
+		{:else if executed && !planned}
+			<p class="text-muted mt-3 text-sm">{executed} of {steps.length} multisigs executed.</p>
 		{:else if planned}
-			<p class="text-muted mt-3 text-sm">No step has been proposed on-chain yet.</p>
+			<p class="text-muted mt-3 text-sm">
+				{#if executed}
+					{executed} of {steps.length} multisigs executed. The next step has not been proposed on-chain
+					yet.
+				{:else}
+					No step has been proposed on-chain yet.
+				{/if}
+			</p>
 		{:else}
 			<p class="text-muted mt-3 text-sm">No multisig is open for signatures.</p>
 		{/if}
 
 		<p class="text-primary border-outline mt-4 border-t pt-3 text-sm font-medium">
-			View all {steps.length} multisigs
+			{#if steps.length === 1}
+				View the multisig
+			{:else}
+				View all {steps.length} multisigs
+			{/if}
 		</p>
 	</a>
 </Card>

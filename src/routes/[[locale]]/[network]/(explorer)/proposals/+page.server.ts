@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ fetch, locals, setHeaders }) => {
 		error(404, 'Not found');
 	}
 
-	setHeaders(getCacheHeaders(300));
+	setHeaders(getCacheHeaders(60));
 
 	const title = 'Proposals';
 	const description = 'Network proposals for Vaulta, published for public review.';

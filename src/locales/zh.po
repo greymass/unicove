@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-21T07:48:36.665Z\n"
-"PO-Revision-Date: 2026-11-25T19:33:29.276Z\n"
+"PO-Revision-Date: 2026-12-01T20:45:30.011Z\n"
 "Last-Translator: \n"
 "Language: zh\n"
 "Language-Team: \n"
@@ -2593,6 +2593,7 @@ msgstr "区块 #{0}"
 #: src/routes/[[locale]]/[network]/(explorer)/block/[number]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/block/[number]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+layout.svelte
+#: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/onboarding/events/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/transaction/[id]/[[seq]]/+layout.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/transaction/[id]/[[seq]]/+layout.ts
@@ -3105,6 +3106,8 @@ msgid "About Sentiment Voting"
 msgstr "关于情绪投票"
 
 #: src/lib/components/sentiment/msigCard.svelte
+#: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "by <0/>"
 msgstr "由 <0/>"
 
@@ -5347,6 +5350,7 @@ msgid "Unapproved"
 msgstr "未批准"
 
 #: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpMultisigsCard.svelte
 #: src/lib/components/vp/VpStatusChip.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/account/[name]/proposals/components/ActionTypeFilter.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/account/[name]/proposals/components/StatusFilter.svelte
@@ -7872,6 +7876,7 @@ msgid "Open the multisig"
 msgstr "打开多重签名"
 
 #: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "View the transaction"
 msgstr "查看交易"
 
@@ -8333,6 +8338,7 @@ msgstr "连接钱包以反对此步骤"
 msgid "Weighted by {0}"
 msgstr "按 {0} 加权"
 
+#: src/lib/components/vp/VpResolutionBanner.svelte
 #: src/lib/components/vp/VpSentimentCard.svelte
 msgid "View the multisigs"
 msgstr "查看多重签名交易"
@@ -10220,3 +10226,132 @@ msgstr ""
 "区块连续 5 个或更多区块的基线延迟高于 p99<0/>，或者缺失的投票数超过其自身 24 小时速率所预期的数量。琥珀色的 24 小时占比表示\n"
 "5% 或更高。落后区块头统计从 QC 中看到的最终确定者最后一次投票到\n"
 "区块头之间的区块数。脉动圆点标记当前轮到其出块的生产者。"
+
+#. placeholder {0}: counts.all
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "All ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.open
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "In progress ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.executed
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Executed ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.closed
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Closed ({0})"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Filter proposals by status"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "No proposals have this status."
+msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "The multisig was approved and executed on-chain."
+msgstr ""
+
+#. placeholder {0}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "All {0} multisigs were approved and executed on-chain."
+msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "An earlier attempt was replaced."
+msgstr ""
+
+#. placeholder {0}: retries
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "{0} earlier attempts were replaced."
+msgstr ""
+
+#. placeholder {0}: executed
+#. placeholder {1}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "{0} of {1} multisigs executed."
+msgstr ""
+
+#~ msgid ""
+#~ "{0} of {1} multisigs executed. The next step has not been proposed\n"
+#~ "on-chain yet."
+#~ msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "View the multisig"
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was executed on-chain."
+msgstr ""
+
+#. placeholder {0}: executedSteps.length
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "All {0} multisigs ran."
+msgstr ""
+
+#~ msgid "Executed {0}<0/>. <1/>"
+#~ msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was rejected and will not be enacted."
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was withdrawn by its authors and will not be enacted."
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was superseded and will not be enacted."
+msgstr ""
+
+#. placeholder {0}: vp
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "Read {0}"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
+msgid "Did not sign"
+msgstr ""
+
+#. placeholder {0}: step.step
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Step {0} executed"
+msgstr ""
+
+#~ msgid "Executed {0}<0/>"
+#~ msgstr ""
+
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Replaces <0/>"
+msgstr ""
+
+#. placeholder {0}: approvals.requested
+#: src/lib/components/vp/VpMsigStepResults.svelte
+msgid "of {0} requested signers approved · <0>See who signed</0>"
+msgstr ""
+
+#. placeholder {0}: executed
+#. placeholder {1}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid ""
+"{0} of {1} multisigs executed. The next step has not been proposed on-chain\n"
+"yet."
+msgstr ""
+
+#. placeholder {0}: formatChainDate(executedAt)
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "Executed {0} <0/>. <1/>"
+msgstr ""
+
+#. placeholder {0}: formatChainDate(approvals.executedAt)
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Executed {0} <0/>"
+msgstr ""

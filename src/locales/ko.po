@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-21T07:48:36.663Z\n"
-"PO-Revision-Date: 2026-11-25T19:33:29.266Z\n"
+"PO-Revision-Date: 2026-12-01T20:45:28.858Z\n"
 "Last-Translator: \n"
 "Language: ko\n"
 "Language-Team: \n"
@@ -3652,6 +3652,7 @@ msgstr "총 계정 가치"
 #: src/routes/[[locale]]/[network]/(explorer)/block/[number]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/block/[number]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+layout.svelte
+#: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/onboarding/events/+page.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/transaction/[id]/[[seq]]/+layout.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/transaction/[id]/[[seq]]/+layout.ts
@@ -5068,6 +5069,8 @@ msgid "View All Proposals"
 msgstr "모든 제안 보기"
 
 #: src/lib/components/sentiment/msigCard.svelte
+#: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "by <0/>"
 msgstr "작성자: <0/>"
 
@@ -5346,6 +5349,7 @@ msgid "Unapproved"
 msgstr "미승인"
 
 #: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpMultisigsCard.svelte
 #: src/lib/components/vp/VpStatusChip.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/account/[name]/proposals/components/ActionTypeFilter.svelte
 #: src/routes/[[locale]]/[network]/(explorer)/account/[name]/proposals/components/StatusFilter.svelte
@@ -7886,6 +7890,7 @@ msgid "Open the multisig"
 msgstr "멀티시그 열기"
 
 #: src/lib/components/vp/VpMsigStep.svelte
+#: src/lib/components/vp/VpResolutionBanner.svelte
 msgid "View the transaction"
 msgstr "트랜잭션 보기"
 
@@ -8352,6 +8357,7 @@ msgstr "이 단계에 반대하려면 지갑을 연결하세요"
 msgid "Weighted by {0}"
 msgstr "{0} 기준 가중치 적용"
 
+#: src/lib/components/vp/VpResolutionBanner.svelte
 #: src/lib/components/vp/VpSentimentCard.svelte
 msgid "View the multisigs"
 msgstr "멀티시그 보기"
@@ -10259,3 +10265,132 @@ msgstr ""
 "p99<0/>보다 높은 상태로 5개 이상 연속된 블록을 생성했거나, 자체 24시간 비율로 예상되는 것보다 더 많은 투표가 누락된 경우를 나타냅니다. 황색 24시간 비율은\n"
 "5% 이상입니다. 헤드까지 뒤처진 블록 수는 QC에서 확인된 파이널라이저의 마지막 투표부터\n"
 "헤드까지의 블록을 셉니다. 깜박이는 점은 해당 슬롯이 배정된 생성자를 나타냅니다."
+
+#. placeholder {0}: counts.all
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "All ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.open
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "In progress ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.executed
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Executed ({0})"
+msgstr ""
+
+#. placeholder {0}: counts.closed
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Closed ({0})"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "Filter proposals by status"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/proposals/+page.svelte
+msgid "No proposals have this status."
+msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "The multisig was approved and executed on-chain."
+msgstr ""
+
+#. placeholder {0}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "All {0} multisigs were approved and executed on-chain."
+msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "An earlier attempt was replaced."
+msgstr ""
+
+#. placeholder {0}: retries
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "{0} earlier attempts were replaced."
+msgstr ""
+
+#. placeholder {0}: executed
+#. placeholder {1}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "{0} of {1} multisigs executed."
+msgstr ""
+
+#~ msgid ""
+#~ "{0} of {1} multisigs executed. The next step has not been proposed\n"
+#~ "on-chain yet."
+#~ msgstr ""
+
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid "View the multisig"
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was executed on-chain."
+msgstr ""
+
+#. placeholder {0}: executedSteps.length
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "All {0} multisigs ran."
+msgstr ""
+
+#~ msgid "Executed {0}<0/>. <1/>"
+#~ msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was rejected and will not be enacted."
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was withdrawn by its authors and will not be enacted."
+msgstr ""
+
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "This proposal was superseded and will not be enacted."
+msgstr ""
+
+#. placeholder {0}: vp
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "Read {0}"
+msgstr ""
+
+#: src/routes/[[locale]]/[network]/(explorer)/msig/[proposer]/[proposal]/+page.svelte
+msgid "Did not sign"
+msgstr ""
+
+#. placeholder {0}: step.step
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Step {0} executed"
+msgstr ""
+
+#~ msgid "Executed {0}<0/>"
+#~ msgstr ""
+
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Replaces <0/>"
+msgstr ""
+
+#. placeholder {0}: approvals.requested
+#: src/lib/components/vp/VpMsigStepResults.svelte
+msgid "of {0} requested signers approved · <0>See who signed</0>"
+msgstr ""
+
+#. placeholder {0}: executed
+#. placeholder {1}: steps.length
+#: src/lib/components/vp/VpMultisigsCard.svelte
+msgid ""
+"{0} of {1} multisigs executed. The next step has not been proposed on-chain\n"
+"yet."
+msgstr ""
+
+#. placeholder {0}: formatChainDate(executedAt)
+#: src/lib/components/vp/VpResolutionBanner.svelte
+msgid "Executed {0} <0/>. <1/>"
+msgstr ""
+
+#. placeholder {0}: formatChainDate(approvals.executedAt)
+#: src/lib/components/vp/VpMsigStep.svelte
+msgid "Executed {0} <0/>"
+msgstr ""

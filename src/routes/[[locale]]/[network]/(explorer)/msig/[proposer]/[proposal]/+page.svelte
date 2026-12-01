@@ -129,6 +129,8 @@
 									<td class="text-right">
 										{#if manager.accountHasApproved(participant)}
 											<span class="text-success">Approved</span>
+										{:else if !manager.isActive}
+											<span class="text-muted">Did not sign</span>
 										{:else}
 											<span class="text-muted">Requested</span>
 											{#if !manager.inBindingRoster(participant)}
@@ -171,11 +173,13 @@
 									{manager.proposal.name}
 								</DD>
 							</DLRow>
-							<DLRow title={manager.expired ? 'Expired' : 'Expiration'}>
-								<DD>
-									{formatDate(manager.expiration)} ({manager.expiresIn})
-								</DD>
-							</DLRow>
+							{#if data.proposal.status === 'proposed'}
+								<DLRow title={manager.expired ? 'Expired' : 'Expiration'}>
+									<DD>
+										{formatDate(manager.expiration)} ({manager.expiresIn})
+									</DD>
+								</DLRow>
+							{/if}
 							<DLRow title="Hash">
 								<DD>
 									<span class="inline-flex max-w-full items-center gap-1">
@@ -195,6 +199,18 @@
 								<DLRow title="Executed At">
 									<DD>
 										{formatDate(parseChainDate(data.proposal.executed_at))}
+									</DD>
+								</DLRow>
+							{/if}
+							{#if data.proposal.status === 'executed' && data.proposal.executed_trx_id}
+								<DLRow title="Transaction">
+									<DD>
+										<a
+											class="text-primary break-all hover:underline"
+											href={context.urlPath(`/transaction/${data.proposal.executed_trx_id}`)}
+										>
+											{data.proposal.executed_trx_id}
+										</a>
 									</DD>
 								</DLRow>
 							{/if}
@@ -275,7 +291,7 @@
 								<div class="bg-surface-container h-4 w-24 rounded"></div>
 							</div>
 						{/if}
-						{#if context.account && poll}
+						{#if context.account && poll && manager.isActive}
 							<VoteButtons {poll} />
 						{/if}
 						{#if context.network.supports('discussion')}
